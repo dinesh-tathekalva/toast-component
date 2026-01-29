@@ -1,23 +1,61 @@
-import logo from './logo.svg';
-import './App.css';
+import useNotification from "./hooks/use-notification";
+import "./App.css";
 
 function App() {
+  const {NotificationComponent, triggerNotification} =
+    useNotification("top-right");
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+      {NotificationComponent}
+      <h1>Toast Component</h1>
+      <div className="btns">
+        <button
+          onClick={() =>
+            triggerNotification({
+              type: "success",
+              message: "This is a success message!",
+              duration: 3000,
+              animation: "pop",
+            })
+          }
         >
-          Learn React
-        </a>
-      </header>
+          Show Success
+        </button>
+        <button
+          onClick={() =>
+            triggerNotification({
+              type: "info",
+              message: "This is an info message!",
+              duration: 3000,
+            })
+          }
+        >
+          Show Info
+        </button>
+        <button
+          onClick={() =>
+            triggerNotification({
+              type: "warning",
+              message: "This is a warning message!",
+              duration: 3000,
+            })
+          }
+        >
+          Show Warning
+        </button>
+        <button
+          onClick={() =>
+            triggerNotification({
+              type: "error",
+              message: "This is an error message!",
+              duration: 3000,
+            })
+          }
+        >
+          Show Error
+        </button>
+      </div>
     </div>
   );
 }
